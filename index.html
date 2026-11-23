@@ -176,6 +176,41 @@
         color: var(--text);
       }
 
+      .patent-intro {
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .patent-list {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .patent-list li + li {
+        margin-top: 24px;
+      }
+
+      .patent-list h3 {
+        margin: 0 0 4px;
+        font-size: 17px;
+        font-weight: 620;
+        line-height: 1.4;
+      }
+
+      .patent-list .authors {
+        margin: 0 0 4px;
+        font-size: 15px;
+      }
+
+      .patent-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
       @media (max-width: 640px) {
         .project-feature {
           grid-template-columns: minmax(0, 1fr);
@@ -206,6 +241,7 @@
         <nav aria-label="Primary navigation">
           <a href="#projects">Projects</a>
           <a href="#publications">Publications</a>
+          <a href="#patents">Patents</a>
           <a href="assets/Xinlu_Liu_CV.pdf">CV (PDF)</a>
           <a href="#links">Links</a>
         </nav>
@@ -347,6 +383,57 @@
             <span class="authors">Xu Gan, Yifei Wu, <strong>Xinlu Liu</strong>, Ruilei Duan, Wei Li.</span><br>
             <span class="venue">CSMT 2023, Springer LNEE 1268.</span>
             <a href="https://link.springer.com/chapter/10.1007/978-981-97-7962-8_10">Paper</a>
+          </li>
+        </ul>
+      </section>
+
+      <section id="patents" aria-labelledby="patents-heading">
+        <h2 id="patents-heading">Selected Patents</h2>
+        <p class="patent-intro">First inventor on the following patents and applications, assigned to Tencent Music Entertainment.</p>
+        <ul class="patent-list">
+          <li>
+            <h3>Automatic Song Transitions</h3>
+            <p class="authors"><strong>Xinlu Liu</strong>, Heng Cui, Tao Gong, Zhenhai Yan, Shuo Cao.</p>
+            <p class="patent-meta">
+              <a href="https://eureka.patsnap.com/patent/CN122224123A">CN122224123A</a>
+              <span>Published application &middot; <time datetime="2026-06-16">2026</time></span>
+              <a href="projects/song-transitions/index.html">Automix</a>
+            </p>
+          </li>
+          <li>
+            <h3>Model Generation and Audio Effects Description Generation</h3>
+            <p class="authors"><strong>Xinlu Liu</strong>, Yuchen Wang, Zhenhai Yan, Yu Hong, Shuo Cao.</p>
+            <p class="patent-meta">
+              <a href="https://patents.google.com/patent/CN119274588B/en">CN119274588B</a>
+              <span>Granted &middot; <time datetime="2026-04-07">2026</time></span>
+              <a href="projects/intelligentfx/index.html">intelligentFx</a>
+            </p>
+          </li>
+          <li>
+            <h3>Driving-Adaptive In-Car Music Tuning</h3>
+            <p class="authors"><strong>Xinlu Liu</strong>, Zhenhai Yan, Yucheng Luo.</p>
+            <p class="patent-meta">
+              <a href="https://eureka.patsnap.com/patent/CN119536683A">CN119536683A</a>
+              <span>Published application &middot; <time datetime="2025-02-28">2025</time></span>
+              <a href="projects/lehang/index.html" lang="zh-CN">臻品乐航</a>
+            </p>
+          </li>
+          <li>
+            <h3>Natural-Language Audio Effects Tuning</h3>
+            <p class="authors"><strong>Xinlu Liu</strong>, Yuchen Wang, Zhenhai Yan, Yucheng Luo.</p>
+            <p class="patent-meta">
+              <a href="https://eureka.patsnap.com/patent/CN119649779B">CN119649779B</a>
+              <span>Granted &middot; <time datetime="2026-04-07">2026</time></span>
+              <a href="projects/audio-tuning/index.html">Natural-Language Audio Tuning</a>
+            </p>
+          </li>
+          <li>
+            <h3>Sleep-Adaptive Music Generation</h3>
+            <p class="authors"><strong>Xinlu Liu</strong>, Yuchen Wang, Zhenhai Yan, Shuo Cao.</p>
+            <p class="patent-meta">
+              <a href="https://patents.google.com/patent/CN119185728B/en">CN119185728B</a>
+              <span>Granted &middot; <time datetime="2025-10-28">2025</time></span>
+            </p>
           </li>
         </ul>
       </section>
