@@ -39,6 +39,23 @@
         border-bottom: 1px solid var(--line);
       }
 
+      .profile-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 176px;
+        align-items: center;
+        gap: 32px;
+      }
+
+      .profile-portrait {
+        display: block;
+        width: 176px;
+        height: 176px;
+        object-fit: cover;
+        object-position: 50% 35%;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+
       h1 {
         margin: 0 0 8px;
         font-size: 42px;
@@ -212,6 +229,16 @@
       }
 
       @media (max-width: 640px) {
+        .profile-header {
+          grid-template-columns: minmax(0, 1fr) 112px;
+          gap: 20px;
+        }
+
+        .profile-portrait {
+          width: 112px;
+          height: 112px;
+        }
+
         .project-feature {
           grid-template-columns: minmax(0, 1fr);
           gap: 16px;
@@ -235,9 +262,14 @@
   <body>
     <main>
       <header>
-        <h1>Xinlu Liu</h1>
-        <p class="subtitle">Music and audio AI researcher.</p>
-        <p class="contact"><a href="mailto:fayelliu@163.com">Email</a> &middot; <a href="https://scholar.google.com/citations?user=VdGyoCsAAAAJ&amp;hl=zh-CN">Google Scholar</a> &middot; <a href="https://github.com/meteroad">GitHub</a></p>
+        <div class="profile-header">
+          <div>
+            <h1>Xinlu Liu</h1>
+            <p class="subtitle">Music and audio AI researcher.</p>
+            <p class="contact"><a href="mailto:fayelliu@163.com">Email</a> &middot; <a href="https://scholar.google.com/citations?user=VdGyoCsAAAAJ&amp;hl=zh-CN">Google Scholar</a> &middot; <a href="https://github.com/meteroad">GitHub</a></p>
+          </div>
+          <img class="profile-portrait" src="assets/xinlu-liu-portrait.webp" width="176" height="176" alt="Portrait of Xinlu Liu" decoding="async" fetchpriority="high">
+        </div>
         <nav aria-label="Primary navigation">
           <a href="#projects">Projects</a>
           <a href="#publications">Publications</a>
