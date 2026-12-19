@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Automix | Xinlu Liu</title>
-    <meta name="description" content="Automix: automatic song transitions in QQ Music, with music-aware transition planning, playlist reranking, and listening evaluation.">
+    <title>AutoMix | Xinlu Liu</title>
+    <meta name="description" content="AutoMix: automatic song transitions in QQ Music, with music-aware transition planning, playlist reranking, and listening evaluation.">
     <style>
       :root { color-scheme: light; --text: #1f2933; --muted: #5f6b7a; --line: #d8dee8; --link: #1b5fa7; }
       * { box-sizing: border-box; }
@@ -52,17 +52,17 @@
     <main>
       <nav aria-label="Project navigation"><a href="../../index.html#projects">&larr; All projects</a></nav>
       <header>
-        <h1>Automix</h1>
+        <h1>AutoMix</h1>
         <p>Automatic song transitions and playlist reranking for continuous music listening.</p>
         <p class="status">Project Lead &middot; Song transitions deployed in QQ Music &middot; <a href="https://filecache.investorroom.com/mr5ir_tencentmusic/441/download/TME%20Transcript%203Q25.pdf#page=4">Official feature introduction</a></p>
       </header>
       <section aria-labelledby="my-role">
         <h2 id="my-role">My role</h2>
-        <p>I led the Automix project, owning the overall technical architecture, core algorithms, and development across transition planning, audio-effect control, and playlist reranking. I drove evaluation and product integration, collaborating with playback engineers to bring the system into QQ Music.</p>
+        <p>I led the AutoMix project, owning the overall technical architecture, core algorithms, and development across transition planning, audio-effect control, and playlist reranking. I drove evaluation and product integration, collaborating with playback engineers to bring the system into QQ Music.</p>
       </section>
       <section id="listen" aria-labelledby="listen-heading">
         <h2 id="listen-heading">Transition examples</h2>
-        <p>Four examples from the optimized Automix system. Focus on the handover between tracks: vocal phrasing, rhythmic continuity, and the change in level and tone.</p>
+        <p>Four examples from the optimized AutoMix system. Focus on the handover between tracks: vocal phrasing, rhythmic continuity, and the change in level and tone.</p>
         <ul class="audio-examples">
           <li>
             <div>
@@ -114,21 +114,21 @@
         </ul>
       </section>
       <figure>
-        <a href="../../assets/automix-transition-process.png" target="_blank" rel="noopener" aria-label="Open full-size Automix transition diagram">
-          <img src="../../assets/automix-transition-process.png" width="1920" height="1080" alt="Automix transition process: overlapping outgoing and incoming songs, a keylock, gain and filter chain, and tempo, gain and frequency curves.">
+        <a href="../../assets/automix-transition-process.png" target="_blank" rel="noopener" aria-label="Open full-size AutoMix transition diagram">
+          <img src="../../assets/automix-transition-process.png" width="1920" height="1080" alt="AutoMix transition process: overlapping outgoing and incoming songs, a keylock, gain and filter chain, and tempo, gain and frequency curves.">
         </a>
         <figcaption>Transition timing, tempo adjustment, and gain and filter automation.</figcaption>
       </figure>
       <section>
         <h2>Coordinating the handover</h2>
         <p>A beat-aligned transition can still cut through a vocal phrase, while a longer overlap can leave competing musical material playing together. Cue points, overlap duration, tempo adjustment, and effect automation therefore have to be considered as one transition plan.</p>
-        <p>Automix uses rhythm, key, and vocal-boundary information to generate that plan, then coordinates keylock, gain, and filtering during playback. The refinement workflow retains a stable baseline and adjusts eligible transitions; missing analysis features are handled through fallback paths rather than treated as measured zero values.</p>
+        <p>AutoMix uses rhythm, key, and vocal-boundary information to generate that plan, then coordinates keylock, gain, and filtering during playback. The refinement workflow retains a stable baseline and adjusts eligible transitions; missing analysis features are handled through fallback paths rather than treated as measured zero values.</p>
         <p>This separates two decisions: whether the available musical information supports an adjustment, and whether the rendered result actually sounds better. Candidate plans are checked through listening comparisons, not accepted solely because an automatic compatibility score increases.</p>
         <details>
           <summary>System overview</summary>
           <figure>
-            <a href="../../assets/automix-system-overview.png" target="_blank" rel="noopener" aria-label="Open full-size Automix system overview">
-              <img src="../../assets/automix-system-overview.png" width="1920" height="1080" alt="Automix uses both songs' cue points, BPM and music-analysis information with a selected transition scheme to calculate transition duration, generate an effect chain, and define parameter changes.">
+            <a href="../../assets/automix-system-overview.png" target="_blank" rel="noopener" aria-label="Open full-size AutoMix system overview">
+              <img src="../../assets/automix-system-overview.png" width="1920" height="1080" alt="AutoMix uses both songs' cue points, BPM and music-analysis information with a selected transition scheme to calculate transition duration, generate an effect chain, and define parameter changes.">
             </a>
             <figcaption>Cue points, tempo, and music-analysis inputs inform transition duration, the effect chain, and parameter changes.</figcaption>
           </figure>
@@ -145,7 +145,7 @@
         <p>Comparisons include both problem cases and normal transitions, with records of the audio versions and processing settings. Listening feedback guides iteration alongside automated checks.</p>
       </section>
       <section>
-        <h2>Listening evaluation</h2>
+        <h2 id="evaluation">Listening evaluation</h2>
         <p>An internal listening evaluation in October 2026 compared the original system with the optimized system and included a separate cross-platform preference test.</p>
         <table class="evaluation-table" aria-describedby="evaluation-method">
           <caption>October 2026 internal evaluation: original versus optimized results</caption>

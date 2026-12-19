@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Xinlu Liu</title>
-    <meta name="description" content="Xinlu Liu is a music and audio AI researcher working on audio effects, intelligent music production, and interactive music systems.">
+    <title>Xinlu Liu | Music and Audio AI</title>
+    <meta name="description" content="Research and audio examples by Xinlu Liu on audio effect transfer, multitrack mixing, beat tracking and interactive music systems.">
     <style>
       :root {
         color-scheme: light;
@@ -31,11 +31,11 @@
       main {
         width: min(860px, calc(100% - 40px));
         margin: 0 auto;
-        padding: 72px 0 56px;
+        padding: 52px 0 44px;
       }
 
       header {
-        padding-bottom: 32px;
+        padding-bottom: 24px;
         border-bottom: 1px solid var(--line);
       }
 
@@ -75,13 +75,13 @@
       nav {
         display: flex;
         flex-wrap: wrap;
-        gap: 14px 20px;
+        gap: 8px 20px;
         margin-top: 22px;
         font-size: 15px;
       }
 
       section {
-        padding: 34px 0;
+        padding: 28px 0;
         border-bottom: 1px solid var(--line);
       }
 
@@ -228,15 +228,41 @@
         font-size: 14px;
       }
 
+      section[id], li[id] { scroll-margin-top: 16px; }
+      section > :last-child { margin-bottom: 0; }
+      .project-feature:last-child { margin-bottom: 0; }
+      .project h3 { line-height: 1.35; }
+      .project p { margin-bottom: 8px; }
+      .project .links { font-size: 15px; gap: 4px 16px; }
+      .project .project-meta { font-size: 15px; }
+      .project-image img { height: auto; }
+      .work-table {
+        border-collapse: collapse;
+        font-size: 14px;
+        width: 100%;
+        font-variant-numeric: tabular-nums;
+        text-align: right;
+      }
+      .work-table caption { font-size: 13px; margin-bottom: 6px; text-align: left; color: var(--muted); }
+      .work-table th, .work-table td { border-bottom: 1px solid var(--line); padding: 6px 3px; }
+      .work-table tr > :first-child { text-align: left; }
+      .work-table th { font-weight: 550; }
+      .work-table thead { border-top: 1px solid var(--line); }
+      .work-table tbody tr:last-child { background: #f3f7fb; }
+      .pub-list li { line-height: 1.55; }
+      .pub-list .venue + a, .pub-list a + a { margin-left: 7px; }
+      .resources { padding: 0; list-style: none; }
+      .resources li + li { margin-top: 12px; }
+      nav .cv { font-weight: 600; }
       @media (max-width: 640px) {
         .profile-header {
-          grid-template-columns: minmax(0, 1fr) 112px;
+          grid-template-columns: minmax(0, 1fr) 100px;
           gap: 20px;
         }
 
         .profile-portrait {
-          width: 112px;
-          height: 112px;
+          width: 100px;
+          height: 100px;
         }
 
         .project-feature {
@@ -250,12 +276,27 @@
 
         main {
           width: min(100% - 28px, 860px);
-          padding-top: 44px;
+          padding-top: 28px;
         }
 
         h1 {
-          font-size: 34px;
+          font-size: 32px;
         }
+      }
+      @media (max-width: 640px) {
+        body { font-size: 16px; line-height: 1.55; }
+        .subtitle { font-size: 16px; line-height: 1.45; }
+        .profile-header { gap: 12px; align-items: start; }
+        .profile-header > div { display: contents; }
+        .profile-portrait { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+        .profile-header h1, .profile-header .subtitle { grid-column: 1; margin: 0; }
+        .profile-header .contact { grid-column: 1 / -1; margin: 4px 0 0; }
+        nav { margin-top: 14px; gap: 8px 16px; }
+        section { padding: 24px 0; }
+        .project-image, .work-table { max-width: 380px; width: 100%; margin-inline: auto; }
+        .project-feature > div { grid-row: 1; }
+        .project-feature { gap: 12px; }
+        .work-table { font-size: 15px; }
       }
     </style>
   </head>
@@ -265,125 +306,141 @@
         <div class="profile-header">
           <div>
             <h1>Xinlu Liu</h1>
-            <p class="subtitle">Music and audio AI researcher.</p>
+            <p class="subtitle">Researcher and engineer in music and audio AI</p>
             <p class="contact"><a href="mailto:fayelliu@163.com">Email</a> &middot; <a href="https://scholar.google.com/citations?user=VdGyoCsAAAAJ&amp;hl=zh-CN">Google Scholar</a> &middot; <a href="https://github.com/meteroad">GitHub</a></p>
           </div>
           <img class="profile-portrait" src="assets/xinlu-liu-portrait.webp" width="176" height="176" alt="Portrait of Xinlu Liu" decoding="async" fetchpriority="high">
         </div>
         <nav aria-label="Primary navigation">
-          <a href="#projects">Projects</a>
+          <a href="#projects">Research</a>
+          <a href="#systems">Music Systems</a>
           <a href="#publications">Publications</a>
-          <a href="#service">Academic Service</a>
+          <a href="#resources">Resources</a>
+          <a href="#service">Service</a>
           <a href="#patents">Patents</a>
-          <a href="assets/Xinlu_Liu_CV.pdf">CV (PDF)</a>
-          <a href="#links">Links</a>
+          <a class="cv" href="assets/Xinlu_Liu_CV.pdf">CV (PDF)</a>
         </nav>
       </header>
 
       <section id="about">
         <h2>About</h2>
-        <p>I am a music and audio AI researcher working on intelligent audio processing and interactive music systems.</p>
-        <p>I have led projects from problem formulation and algorithm design through system development, evaluation, and product deployment. My work spans audio effects representation learning, automatic song transitions, music-aware sound enhancement, natural-language audio control, and driving-adaptive music.</p>
-        <p>I combine research with hands-on engineering to turn new ideas into practical listening experiences.</p>
-        <p>I previously worked at Tencent Music Entertainment (TME). I hold a master's degree from Fudan University.</p>
+        <p>I study how musicians shape recorded sound. I developed <a href="#relfx">RelFx</a> to capture how audio effects change a recording. I then used it to <a href="#registration">transfer those effects</a> to another track while keeping the settings editable.</p>
+        <p>I’m interested in how models can learn multitrack mixing from professional recordings. When a kick drum and a bass guitar compete for the same frequencies, how should the model adjust each track to keep both audible?</p>
+        <p>I previously worked at Tencent Music Entertainment, where I led projects on <a href="#automix">automatic song transitions</a>, <a href="#intelligentfx">adaptive audio effects</a> and <a href="#sounddrive">interactive music for vehicles</a>. I hold a master’s degree in Computer Science and Technology from Fudan University.</p>
       </section>
 
       <section id="updates">
         <h2>Recent Updates</h2>
         <ul>
-          <li><strong>RelFx</strong> was accepted to <strong>ISMIR 2026</strong>.</li>
-          <li>The ISMIR project page is available at <a href="https://relative-fx.github.io">relative-fx.github.io</a>.</li>
-          <li>The source release is available on <a href="https://github.com/TMEGalaxyAudioEffect/relfx">GitHub</a>.</li>
+          <li>Our <a href="https://arxiv.org/abs/2612.07092">preprint on effect transfer</a> is available with <a href="https://meteroad.github.io/posthoc-fx-registration/#audio">listening examples</a> and the <a href="https://github.com/meteroad/fxrepbench">CounterFX-200 benchmark</a>.</li>
+          <li>I presented <a href="https://ismir2026program.ismir.net/poster_318.html">RelFx at ISMIR 2026</a>. We released the <a href="https://github.com/TMEGalaxyAudioEffect/relfx">code</a> and a <a href="https://huggingface.co/TMEGalaxyAudioEffect/relfx-ismir2026">model trained on MoisesDB</a>.</li>
         </ul>
       </section>
 
       <section id="projects">
-        <h2>Selected Projects</h2>
-        <article class="project project-feature">
+        <h2>Selected Research</h2>
+        <article class="project project-feature" id="relfx">
           <a class="project-image" href="https://relative-fx.github.io" aria-label="RelFx: research project page">
-            <img src="assets/relfx-architecture.png" width="1400" height="1081" alt="RelFx architecture: paired audio branches exchange features through cross-attention, then combine through Diff-Gate fusion and projection.">
+            <img loading="lazy" decoding="async" src="assets/relfx-architecture.png" width="1400" height="1081" alt="RelFx architecture: paired audio branches exchange features through cross-attention, then combine through Diff-Gate fusion and projection.">
           </a>
           <div>
             <h3><a href="https://relative-fx.github.io">RelFx</a></h3>
-            <p class="project-meta">First Author &middot; ISMIR 2026</p>
-            <p>Learning how audio effects change between recordings, rather than encoding one recording's absolute effect state. Representation training does not require dry reference recordings.</p>
+            <p class="project-meta">First author &middot; ISMIR 2026</p>
+            <p>I trained a contrastive encoder to identify how processing changes a sound, even when both recordings already contain effects. On MUSDB18, RelFx reduced spectral error by 13.3% relative to Fx-Encoder++, and by 9.5% when both models were trained on MoisesDB alone.</p>
             <p class="links">
-              <a href="https://relative-fx.github.io">Project page</a>
+              <a href="https://relative-fx.github.io/">Audio examples</a>
               <a href="https://arxiv.org/abs/2608.10573">Paper</a>
               <a href="https://github.com/TMEGalaxyAudioEffect/relfx">Code</a>
-              <a href="https://huggingface.co/TMEGalaxyAudioEffect/relfx-ismir2026">Model</a>
+              <a href="https://huggingface.co/TMEGalaxyAudioEffect/relfx-ismir2026">Weights</a>
             </p>
           </div>
         </article>
-        <article class="project project-feature">
-          <a class="project-image" href="projects/song-transitions/index.html" aria-label="Automix: project details">
-            <img src="assets/automix-transition-process.png" width="1920" height="1080" alt="Automix transition diagram showing song overlap, tempo adjustment, gain crossfades, and filtering.">
-          </a>
+        <article class="project project-feature" id="registration">
+          <table class="work-table">
+            <caption>CounterFX-200 · Mean MR-STFT error by chain structure (lower is better)</caption>
+            <thead><tr><th scope="col">Candidates</th><th scope="col">Known</th><th scope="col">Hidden</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">512 random</th><td>0.770</td><td>1.034</td></tr>
+              <tr><th scope="row">16 learned</th><td>0.769</td><td>0.888</td></tr>
+            </tbody>
+          </table>
           <div>
-            <h3><a href="projects/song-transitions/index.html">Automix</a></h3>
-            <p class="project-meta">Project Lead &middot; Song transitions deployed in QQ Music</p>
-            <p>Music-aware transition planning and audio-effect control for continuous listening, with playlist reranking to find better song-to-song matches.</p>
-            <p class="links"><a href="projects/song-transitions/index.html">Project details</a><a href="projects/song-transitions/index.html#listen">Listen</a></p>
+            <h3><a href="https://meteroad.github.io/posthoc-fx-registration/">Post-hoc FX Registration</a></h3>
+            <p class="project-meta">First author &middot; Submitted to ICASSP 2027</p>
+            <p>I trained a lightweight model to propose effect chains, then used a frozen encoder to rank the rendered audio against a reference. With RelFx, 16 learned candidates matched 512 random candidates when the chain structure was known.</p>
+            <p class="links">
+              <a href="https://meteroad.github.io/posthoc-fx-registration/#audio">Audio examples</a>
+              <a href="https://arxiv.org/abs/2612.07092">Preprint</a>
+              <a href="https://github.com/meteroad/fxrepbench">Benchmark</a>
+            </p>
           </div>
         </article>
-        <article class="project project-feature">
-          <a class="project-image" href="projects/intelligentfx/index.html" aria-label="intelligentFx: project details">
-            <img src="assets/intelligentfx-segment-rendering.png" width="1600" height="844" alt="Audio features guide section-specific effect parameters, followed by audio processing and continuous playback.">
+        <article class="project" id="lc-beating">
+          <h3><a href="https://arxiv.org/abs/2612.07074">LC-Beating</a></h3>
+          <p class="project-meta">First author &middot; ICME 2023 &middot; Oral presentation</p>
+          <p>I designed streaming models that track beats and downbeats by caching past features and limiting how far each layer looks ahead. On GTZAN, LC-TCN with SPF reached F1 scores of 84.33% for beats and 57.23% for downbeats at 0.47 seconds of algorithmic latency.</p>
+          <p class="links"><a href="https://doi.org/10.1109/ICME55011.2023.00192">Paper</a><a href="https://arxiv.org/abs/2612.07074">arXiv</a><a href="https://github.com/meteroad/LC-beating">Code</a></p>
+        </article>
+      </section>
+
+      <section id="systems">
+        <h2>Selected Music Systems</h2>
+        <article class="project project-feature" id="automix">
+          <a class="project-image" href="projects/song-transitions/index.html" aria-label="AutoMix: project details">
+            <img loading="lazy" decoding="async" src="assets/automix-transition-process.png" width="1920" height="1080" alt="AutoMix transition diagram showing song overlap, tempo adjustment, gain crossfades, and filtering.">
           </a>
           <div>
-            <h3><a href="projects/intelligentfx/index.html">intelligentFx</a></h3>
-            <p class="project-meta">Project Lead, Audio Effects &middot; Deployed in QQ Music</p>
-            <p>MuseLM's music understanding and the Galaxy Sound expert system tailor audio processing to different sections of a song.</p>
+            <h3><a href="projects/song-transitions/index.html">AutoMix</a></h3>
+            <p class="project-meta">Project lead &middot; QQ Music</p>
+            <p>I designed the transition planner and led playback integration across two QQ Music releases. In an internal listening test of 48 song pairs in fixed order, the share of transitions rated structurally sound rose from 71% to 96%.</p>
+            <p class="links"><a href="projects/song-transitions/index.html">Project details</a><a href="projects/song-transitions/index.html#listen">Listen</a><a href="projects/song-transitions/index.html#evaluation">Evaluation</a></p>
+          </div>
+        </article>
+        <article class="project project-feature" id="intelligentfx">
+          <a class="project-image" href="projects/intelligentfx/index.html" aria-label="IntelligentFX: project details">
+            <img loading="lazy" decoding="async" src="assets/intelligentfx-segment-rendering.png" width="1600" height="844" alt="Audio features guide section-specific effect parameters, followed by audio processing and continuous playback.">
+          </a>
+          <div>
+            <h3><a href="projects/intelligentfx/index.html">IntelligentFX</a></h3>
+            <p class="project-meta">Algorithm lead &middot; QQ Music 14.0</p>
+            <p>I designed the listening annotations and prompts for MuseLM. The Galaxy Sound expert system turns its analysis into different effect settings for verses and choruses. The playback parameters also guide the descriptions listeners see.</p>
             <p class="links"><a href="projects/intelligentfx/index.html">Project details</a></p>
           </div>
         </article>
-        <article class="project project-feature">
+        <article class="project project-feature" id="sounddrive">
           <a class="project-image" href="projects/lehang/index.html" aria-label="臻品乐航: project details">
-            <img src="assets/lehang-method.png" width="2126" height="844" alt="Driving-state inputs mapped to gain, EQ, panning, and reverb controls on music stems.">
+            <img loading="lazy" decoding="async" src="assets/lehang-method.png" width="2126" height="844" alt="Driving-state inputs mapped to gain, EQ, panning, and reverb controls on music stems.">
           </a>
           <div>
-            <h3><a href="projects/lehang/index.html" lang="zh-CN">臻品乐航</a></h3>
-            <p class="project-meta">Project Lead &middot; Deployed on ZEEKR 001 with QQ Music</p>
-            <p>Driving-adaptive music: an in-car system that maps driving conditions to stem-level audio effects, making music respond to the journey.</p>
+            <h3><a href="projects/lehang/index.html">SoundDrive &middot; <span lang="zh-CN">臻品乐航</span></a></h3>
+            <p class="project-meta">Project lead &middot; ZEEKR 001</p>
+            <p>I built the real-time C++ engine that maps speed, steering and braking to gain, panning and reverb across eight music stems. I led in-vehicle testing and deployment in the ZEEKR 001.</p>
             <p class="links"><a href="projects/lehang/index.html">Project details</a></p>
           </div>
         </article>
-        <article class="project project-feature">
+        <article class="project project-feature" id="tuning">
           <a class="project-image" href="projects/audio-tuning/index.html" aria-label="Natural-Language Audio Tuning: project details">
-            <img src="assets/audio-tuning-conversation.png" width="1956" height="1228" alt="Audio tuning prototype showing conversational adjustments alongside editable EQ and reverb settings.">
+            <img loading="lazy" decoding="async" src="assets/audio-tuning-conversation.png" width="1956" height="1228" alt="Audio tuning prototype showing conversational adjustments alongside editable EQ and reverb settings.">
           </a>
           <div>
             <h3><a href="projects/audio-tuning/index.html">Natural-Language Audio Tuning</a></h3>
-            <p class="project-meta">Project Lead &middot; Research &amp; engineering prototype</p>
-            <p>Turns everyday language into audio-effect adjustments, with multi-turn editing, manual controls, and before-and-after listening.</p>
+            <p class="project-meta">Project lead &middot; Research prototype</p>
+            <p>I built an editor that combines natural-language requests with manual controls. Each new instruction uses the settings currently applied by the audio engine, so a change made by hand carries over to the next turn.</p>
             <p class="links"><a href="projects/audio-tuning/index.html">Project details</a></p>
           </div>
         </article>
-        <div class="project">
-          <h3>Intelligent Audio Production Resources</h3>
-          <p>A structured index of open resources for intelligent audio effects, representations, mixing, mastering, and evaluation.</p>
-          <p class="links">
-            <a href="https://meteroad.github.io/intelligent-audio-production-resources/">Browse resources</a>
-            <a href="https://github.com/meteroad/intelligent-audio-production-resources">GitHub</a>
-          </p>
-        </div>
-        <div class="project">
-          <h3>LC-beating</h3>
-          <p>Low-latency beat and downbeat activation estimation for music analysis and production-oriented applications.</p>
-          <p class="links">
-            <a href="https://github.com/meteroad/LC-beating">Code</a>
-          </p>
-        </div>
       </section>
 
       <section id="publications">
-        <h2>Publications</h2>
+        <h2>Publications &amp; Preprints</h2>
         <ul class="pub-list">
           <li id="post-hoc-fx-registration">
-            <strong>Post-Hoc FX Registration and Rendered Verification for Audio Effect Transfer</strong><br>
+            <strong>Post-hoc FX Registration and Rendered Verification for Audio Effect Transfer</strong><br>
             <span class="authors"><strong>Xinlu Liu</strong>, Huibin Lin, Zhenhai Yan.</span><br>
             <span class="venue">Submitted to ICASSP 2027.</span>
             <a href="https://arxiv.org/abs/2612.07092">arXiv</a>
+            <a href="https://meteroad.github.io/posthoc-fx-registration/">Project</a>
+            <a href="https://github.com/meteroad/fxrepbench">Benchmark</a>
           </li>
           <li>
             <strong>Beyond Dry References: Learning Relative Audio Effects Representations via Contrastive Distance Learning</strong><br>
@@ -407,7 +464,7 @@
           <li>
             <strong>LC-Beating: An Online System for Beat and Downbeat Tracking using Latency-Controlled Mechanism</strong><br>
             <span class="authors"><strong>Xinlu Liu</strong>, Jiale Qian, Qiqi He, Yi Yu, Wei Li.</span><br>
-            <span class="venue">ICME 2023.</span>
+            <span class="venue">ICME 2023 &middot; Oral presentation.</span>
             <a href="https://doi.org/10.1109/ICME55011.2023.00192">DOI</a>
             <a href="https://arxiv.org/abs/2612.07074">arXiv</a>
             <a href="https://github.com/meteroad/LC-beating">Code</a>
@@ -427,16 +484,25 @@
         </ul>
       </section>
 
+      <section id="resources">
+        <h2>Open Research Resources</h2>
+        <ul class="resources">
+          <li><strong><a href="https://github.com/meteroad/fxrepbench">FXRepBench</a></strong> provides evaluation protocols, reconstruction scripts and reference results for comparing audio effect representations on CounterFX-200.</li>
+          <li><strong><a href="https://meteroad.github.io/intelligent-audio-production-resources/">Intelligent Audio Production Resources</a></strong> is a bilingual index I built for research on audio effects, mixing and mastering. It links papers, datasets and models with notes on licensing and reproducibility. <a href="https://github.com/meteroad/intelligent-audio-production-resources">GitHub</a></li>
+        </ul>
+      </section>
+
       <section id="service" aria-labelledby="service-heading">
-        <h2 id="service-heading">Academic Service</h2>
+        <h2 id="service-heading">Teaching &amp; Academic Service</h2>
         <ul>
-          <li><strong>Session Chair</strong>, ISMIR 2026 (Oral Session 10).</li>
+          <li><strong>ISMIR 2026</strong> &middot; Reviewer and chair of Oral Session 10.</li>
+          <li><strong>MTX Music Therapy Project Course</strong> &middot; I taught symbolic music generation, on-device synthesis and real-time control for two years, and mentored students through listening tests and quantitative evaluation.</li>
         </ul>
       </section>
 
       <section id="patents" aria-labelledby="patents-heading">
         <h2 id="patents-heading">Selected Patents</h2>
-        <p class="patent-intro">First inventor on the following patents and applications.</p>
+        <p class="patent-intro">I am the first-named inventor on the following patents and published applications.</p>
         <ul class="patent-list">
           <li>
             <h3>Automatic Song Transitions</h3>
@@ -444,7 +510,7 @@
             <p class="patent-meta">
               <a href="https://eureka.patsnap.com/patent/CN122224123A">CN122224123A</a>
               <span>Published application &middot; <time datetime="2026-06-16">2026</time></span>
-              <a href="projects/song-transitions/index.html">Automix</a>
+              <a href="projects/song-transitions/index.html">AutoMix</a>
             </p>
           </li>
           <li>
@@ -453,7 +519,7 @@
             <p class="patent-meta">
               <a href="https://patents.google.com/patent/CN119274588B/en">CN119274588B</a>
               <span>Granted &middot; <time datetime="2026-04-07">2026</time></span>
-              <a href="projects/intelligentfx/index.html">intelligentFx</a>
+              <a href="projects/intelligentfx/index.html">IntelligentFX</a>
             </p>
           </li>
           <li>
@@ -462,14 +528,14 @@
             <p class="patent-meta">
               <a href="https://eureka.patsnap.com/patent/CN119536683A">CN119536683A</a>
               <span>Published application &middot; <time datetime="2025-02-28">2025</time></span>
-              <a href="projects/lehang/index.html" lang="zh-CN">臻品乐航</a>
+              <a href="projects/lehang/index.html">SoundDrive</a>
             </p>
           </li>
           <li>
             <h3>Natural-Language Audio Effects Tuning</h3>
             <p class="authors"><strong>Xinlu Liu</strong>, Yuchen Wang, Zhenhai Yan, Yucheng Luo.</p>
             <p class="patent-meta">
-              <a href="https://eureka.patsnap.com/patent/CN119649779B">CN119649779B</a>
+              <a href="https://patents.google.com/patent/CN119649779B/en">CN119649779B</a>
               <span>Granted &middot; <time datetime="2026-04-07">2026</time></span>
               <a href="projects/audio-tuning/index.html">Natural-Language Audio Tuning</a>
             </p>
