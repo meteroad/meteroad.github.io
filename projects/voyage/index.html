@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071825">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Voyage · 鲸鱼左边，有一班夜车</title>
+  <meta name="description" content="一份可以握在手里的圣诞礼物。试试棱镜小电视的四个场景，听听它的故事，写下你的第五站。">
+  <link rel="icon" type="image/svg+xml" href="art/star.svg">
+  <link rel="preload" href="art/voyage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="art/whale.webp" as="image">
+  <link rel="stylesheet" href="voyage.css">
+  <script defer src="voyage.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="north" d="M12 0C13 10 14 11 23 12 14 13 13 14 12 24 11 14 10 13 1 12 10 11 11 10 12 0Z" fill="currentColor" stroke="none"/>
+    <path id="arrow" d="M21 12H3m7-7-7 7 7 7"/>
+    <path id="spark" d="M10 4Q11 14 19 14Q11 14 10 23Q9 14 1 14Q9 14 10 4ZM19 1Q19 6 23 6Q19 6 19 10Q19 6 15 6Q19 6 19 1Z"/>
+    <g id="device">
+      <path d="m-29 11 1-47 54 0 2 47" fill="#fdfaf0"/>
+      <path d="M-23 8v-39h45V8M-25-29l5-4M21-29l4-4M-32 9l-3 23q0 3 3 3h64q3 0 3-3L32 9Zm0 0 4-5m60 5-4-5"/>
+      <rect x="-25" y="19" width="50" height="10" rx="3" fill="#173d49"/>
+      <path d="M-4 14h8" stroke="#bf6434" stroke-width="2.4"/>
+      <g stroke="#b36b33"><path d="M0-23Q1-12 11-12Q1-12 0-2Q-1-12-11-12Q-1-12 0-23Z"/><path d="M12-24v7m-3-3h6"/></g>
+    </g>
+  </defs>
+</svg>
+<main>
+  <div class="sky" id="top" data-stop="0">
+    <canvas id="skyCanvas" aria-hidden="true"></canvas>
+    <header class="wrap">
+      <a class="brand" href="#top" lang="en"><img src="art/star.svg" alt="" width="36" height="36">Voyage</a>
+      <nav aria-label="小电视指南"><a href="#guide">怎么玩</a><a href="#note">制作手记</a><a href="#fifth">第五站</a></nav>
+      <button type="button" id="pause" aria-label="暂停动画" title="暂停动画" class="circle"><svg class="ic" viewBox="0 0 24 24"><path id="playPath" d="M8 5v14m8-14v14"/></svg></button>
+    </header>
+    <section class="stage wrap" aria-label="网页试玩">
+      <div class="copy">
+        <div class="kicker"><span class="line"></span>WINTER EXPRESS <i></i> <span id="serial">01 / 04</span></div>
+        <h1 id="headline"><span>鲸鱼左边，</span><span>有一班<em>夜车</em>。</span></h1>
+        <p class="intro" id="intro">给收到这份礼物的你。把小电视放平，接电等约 8 秒。看到鲸鱼后，向左倾半秒，再放平。</p>
+      </div>
+      <div class="theatre" id="theatre" role="group" aria-label="悬浮场景。左右滑动切景，点画面触发彩蛋">
+        <div id="art" class="art" aria-hidden="true">
+          <div class="orbit-path"><b></b><b></b></div>
+          <div class="whaleworld">
+            <svg viewBox="0 0 100 100" class="moon"><defs><linearGradient id="glow" x1="0" x2="1" y2=".2"><stop stop-color="#e8b566"/><stop offset=".32" stop-color="#fff2c6"/><stop offset="1" stop-color="#fff7df"/></linearGradient></defs><path d="M42 3C-21 43 34 124 93 70 51 86 21 37 42 3Z" fill="url(#glow)"/></svg>
+            <div class="swimmer">
+              <img src="art/town.webp" width="1080" height="1080" class="town" alt="">
+              <img src="art/far.webp" width="1080" height="1080" class="far" alt="">
+              <img src="art/tail.webp" width="1080" height="1080" class="tail" alt="">
+              <img src="art/whale.webp" fetchpriority="high" width="1080" height="1080" alt="">
+              <img src="art/fin.webp" width="1080" height="1080" class="fin" alt="">
+              <svg class="tree-star" viewBox="0 0 24 24"><use href="#north"/></svg>
+              <div class="lights"></div>
+            </div>
+            <span class="comet"></span>
+          </div>
+          <div id="films"></div>
+          <canvas id="snow"></canvas>
+        </div>
+        <div class="scene-label"><svg viewBox="0 0 24 24"><use href="#north"/></svg><span id="sceneName" lang="en">Noël</span><svg viewBox="0 0 24 24"><use href="#north"/></svg></div>
+      </div>
+      <div class="actions">
+        <div class="controls">
+          <button type="button" class="mainbtn" id="previous"><svg class="ic" viewBox="0 0 24 24"><use href="#arrow"/></svg><span id="destination">向左试试</span></button>
+          <button type="button" class="mainbtn ghost" id="shake"><svg class="ic" viewBox="0 0 24 24"><use href="#spark"/></svg>轻晃一下</button>
+        </div>
+        <p class="caption" id="feedback" role="status" aria-live="polite">网页试玩 · 点按钮或左右滑动画面</p>
+      </div>
+    </section>
+    <div class="route wrap" role="group" aria-label="选择试玩场景">
+      <button type="button" aria-pressed="true"><small>01</small><span>圣诞鲸鱼</span></button>
+      <button type="button" aria-pressed="false"><small>02</small><span>珊瑚海</span></button>
+      <button type="button" aria-pressed="false"><small>03</small><span>悬浮星环</span></button>
+      <button type="button" aria-pressed="false"><small>04</small><span>雪夜列车</span></button>
+    </div>
+    <noscript>启用 JavaScript 可在网页里切景和写字。小电视的操作说明就在下面。</noscript>
+  </div>
+  <section class="paper" id="guide">
+    <div class="wrap section">
+      <div class="kicker"><span class="line"></span>QUICK START</div>
+      <h2>拿起小电视，试试这三步</h2>
+      <ol class="how">
+        <li>
+          <svg class="sketch" viewBox="0 0 178 105" aria-hidden="true"><path class="floor" d="M12 93H166M29 97h47"/><path d="M120 76h14q10 0 10-9V50q0-7 6-7h12m-1-4h8v8h-8z"/><use href="#device" transform="translate(84 58)"/><path class="sign" d="M21 52V34m-6 12 6 6 6-6M21 62h16"/></svg>
+          <div><h3><b>01</b>平放，等鲸鱼游来</h3><p>接上 USB 电源，平放约 8 秒，让它校准。从正面平视棱镜，背后选一处暗色背景。鲸鱼看起来会像浮在空中。</p></div>
+        </li>
+        <li>
+          <svg class="sketch" viewBox="0 0 178 105" aria-hidden="true"><path class="floor" d="M16 97H160"/><use href="#device" opacity=".16" transform="translate(95 55)"/><use href="#device" transform="translate(88 50) rotate(-22)"/><path class="sign" d="M49 5Q21 19 25 52m-8-9 8 10 6-12M140 37q10 25-9 44m-1-11 1 11 11-3"/></svg>
+          <div><h3><b>02</b>倾半秒，换一站</h3><p>握住底座，向左或向右倾约 20°，稍停半秒。画面一换就放平，再切下一站。右倾沿路线前进，左倾反向，四站循环。</p></div>
+        </li>
+        <li>
+          <svg class="sketch" viewBox="0 0 178 105" aria-hidden="true"><use href="#device" transform="translate(89 55)"/><path class="sign" d="M13 52h34m-25-8-9 8 9 8m143-8h-34m25-8 9 8-9 8M41 34h9M128 71h9M33 39h15M130 76h15"/><path class="floor" d="M43 94q47 4 92 0"/></svg>
+          <div><h3><b>03</b>轻晃，找彩蛋</h3><p>放平后，水平左右轻快地晃一个来回。鲸背会亮灯，珊瑚海可以喂鱼，星环会迎来流星雨，雪山上会亮起更绚丽的极光。</p></div>
+        </li>
+      </ol>
+      <div class="help">
+        <h3>再玩一会儿</h3>
+        <div class="questions">
+          <details>
+            <summary>怎么喂鱼？鲸鱼来了，鱼还会回来吗？</summary>
+            <p>从鲸鱼画面右倾一站，进入珊瑚海。放平后，左右快速轻晃一次就能投喂。鲸鱼会来做客，约 16 秒后鱼群就会回来。缸里的食物已经够多时，这次只播放来访动画。</p>
+          </details>
+          <details>
+            <summary>能给鱼缸添一条鱼吗？</summary>
+            <p>可以。等鲸鱼离开，向前倾约 1 秒，直到选鱼栏出现。先放平，向左或向右倾斜选鱼，回正后再向前倾一下确认。一个鱼缸最多养 10 条。后倾或等约 4 秒就能收起选鱼栏。</p>
+          </details>
+          <details>
+            <summary>怎么回到鲸鱼？误进菜单怎么办？</summary>
+            <p>从雪夜列车右倾一站，或从珊瑚海左倾一站，就能看到鲸鱼。想退出场景时，后倾约 1 秒。如果进了菜单，先放平，再左右倾到 Noel，前倾进入。也可以平放后重新接电。</p>
+          </details>
+          <details>
+            <summary>倾了没反应，或者只能看到底部？</summary>
+            <p>先把小电视放平半秒，再向一侧倾斜并稍停。一直歪着只会切一次。刚通电时别晃动，等它校准完再试。画面看起来贴在底部时，试着把视线降到棱镜正前方。</p>
+          </details>
+          <details>
+            <summary>要连 Wi-Fi 或者装手机应用吗？</summary>
+            <p>四个场景都在小电视里，不用配网、插 TF 卡或安装应用。这个网页只负责展示和说明，点击试玩不会控制桌上的小电视。</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="night" id="note">
+    <article class="wrap section story">
+      <div class="post" aria-hidden="true">
+        <div class="stamp"><img src="art/rail.webp" width="240" height="240" alt=""><span>WINTER EXPRESS <i>12·25</i></span></div>
+        <svg viewBox="0 0 130 44"><path d="M0 9Q16-1 32 9T64 9T96 9T128 9M0 21Q16 11 32 21T64 21T96 21T128 21M0 33Q16 23 32 33T64 33T96 33T128 33"/></svg>
+      </div>
+      <div>
+        <div class="kicker"><span class="line"></span>MADE WITH VIBE CODING</div>
+        <h2>一开始，我只想养几条鱼。</h2>
+        <p>想在桌上放一小片海，抬眼就能看到鱼游过去。做着做着，鲸鱼背上多了一棵亮灯的圣诞树，海的另一头也通了火车。</p>
+        <p>我把想象中的画面说给 AI 听，它帮我写代码。我把程序装进小电视，拿起来试，再告诉它哪里不对劲。这种边聊、边试、边改的做法，叫作 <em lang="en">Vibe Coding</em>。</p>
+        <p>有一次，想从鲸鱼换到别的画面，我得先退出，再翻菜单。我问了一句，“切换真的要这么麻烦吗？” 后来，只要轻轻一倾，鲸鱼就让路给了夜车。</p>
+        <p class="signed">圣诞快乐。<wbr>愿你偶尔也有空，坐一班不用赶的车。</p>
+        <details class="engineering">
+          <summary>好奇这台小电视是怎么工作的？</summary>
+          <p>它用一块 240 × 240 的小屏幕绘图，棱镜反射画面，暗色背景让边缘藏起来。鲸鱼的尾鳍、村庄、月亮和近处的雪分层移动，借着视差制造纵深。平视时最容易看见这种效果。</p>
+          <p>ESP32 在本地绘制动画，MPU6050 感知倾斜和晃动。为了把四站塞进 4 MB 的闪存，珊瑚海用了索引调色板和分段编码。系统沿用 <a href="https://github.com/6xdax/HoloCubic_AIO" rel="noreferrer" target="_blank">HoloCubic AIO 开源项目 ↗</a>。网页里的鲸鱼用同一份画稿重绘，其余三景来自固件模拟器。</p>
+        </details>
+      </div>
+    </article>
+    <div class="wrap" id="fifth">
+      <div class="ticket">
+        <div class="write">
+          <div class="kicker"><span class="line"></span>OPEN TICKET <i></i> 05</div>
+          <h2>如果还有第五站，你想去哪儿？</h2>
+          <div class="pad">
+            <canvas id="ink" aria-label="手写区，可以用手指或鼠标画下第五站"></canvas>
+            <span id="prompt">在这里写一个地名，或画一幅小画</span>
+          </div>
+          <div class="toolbox">
+            <button type="button" id="undo" disabled>撤销</button><button type="button" id="wipe" disabled>清空</button>
+            <button type="button" id="save" disabled>保存车票 <svg class="ic" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button>
+          </div>
+          <p role="status" id="privacy">笔迹只留在这台设备，刷新前记得保存。</p>
+          <a id="manual" hidden target="_blank" rel="noopener">打开车票图片，长按保存 ↗</a>
+        </div>
+        <div class="stub" aria-hidden="true"><img src="art/star.svg" width="54" height="54" alt=""><b>05</b><span>YOUR STOP</span></div>
+      </div>
+    </div>
+    <footer class="wrap"><span><i>Voyage</i> &nbsp;·&nbsp; WINTER EXPRESS</span><a href="#top">回到起点 ↑</a></footer>
+  </section>
+</main>
+</body>
+</html>
