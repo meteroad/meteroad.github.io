@@ -3,10 +3,42 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Page Not Found - Xinlu Liu</title>
-    <meta http-equiv="refresh" content="0; url=/">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Page not found</title>
+    <style>
+      body {
+        margin: 0;
+        background: #081c28;
+        color: #fcf4e3;
+        font: 17px/1.7 system-ui, sans-serif;
+      }
+      main { width: min(86%, 30rem); margin: 20vh auto; text-align: center; }
+      h1 { margin: 0; color: #ffd294; font: italic 60px Georgia, serif; }
+      a { color: #ffd294; text-underline-offset: 5px; }
+    </style>
   </head>
   <body>
-    <p><a href="/">Return to the homepage</a>.</p>
+    <main>
+      <h1>404</h1>
+      <p>Page not found. Check the address and try again.</p>
+    </main>
+    <script>
+      const path = location.pathname.toLowerCase().replace(/\/{2,}/g, '/');
+      const gift = '/projects/voyage/';
+      // A partial scan or missing gift page must not send the reader to the portfolio.
+      if (path.startsWith(gift.slice(0, -1)) || path.startsWith('/project/voyage')) {
+        document.documentElement.lang = 'zh-CN';
+        document.title = 'Voyage · 页面未找到';
+        document.querySelector('p').textContent = '这一站暂时找不到了。';
+        const link = document.createElement('a');
+        link.href = gift;
+        link.textContent = '回到圣诞夜车';
+        document.querySelector('main').appendChild(link);
+      } else if (!/^\/projects?(?:\/[^/]*)?\/?$/.test(path)) {
+        // Retain the existing fallback for unrelated links.
+        location.replace('/');
+      }
+    </script>
   </body>
 </html>
