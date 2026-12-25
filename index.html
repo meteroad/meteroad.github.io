@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Music and Audio AI</title>
-    <meta name="description" content="Research and audio examples on audio effect transfer, multitrack mixing, beat tracking and interactive music systems.">
+    <title>Xinlu Liu | Music and Audio AI</title>
+    <meta name="description" content="Research and audio examples by Xinlu Liu on audio effect transfer, multitrack mixing, beat tracking and interactive music systems.">
     <style>
       :root {
         color-scheme: light;
@@ -39,6 +39,23 @@
         border-bottom: 1px solid var(--line);
       }
 
+      .profile-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 176px;
+        align-items: center;
+        gap: 32px;
+      }
+
+      .profile-portrait {
+        display: block;
+        width: 176px;
+        height: 176px;
+        object-fit: cover;
+        object-position: 50% 35%;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+
       h1 {
         margin: 0 0 8px;
         font-size: 42px;
@@ -52,6 +69,8 @@
         color: var(--muted);
         font-size: 19px;
       }
+
+      .contact { margin: 12px 0 0; font-size: 15px; }
 
       nav {
         display: flex;
@@ -165,8 +184,18 @@
         margin-top: 0;
       }
 
+      .authors,
       .venue {
         color: var(--muted);
+      }
+
+      .authors strong {
+        color: var(--text);
+      }
+
+      .patent-intro {
+        color: var(--muted);
+        font-size: 15px;
       }
 
       .patent-list {
@@ -183,6 +212,11 @@
         font-size: 17px;
         font-weight: 620;
         line-height: 1.4;
+      }
+
+      .patent-list .authors {
+        margin: 0 0 4px;
+        font-size: 15px;
       }
 
       .patent-meta {
@@ -219,7 +253,18 @@
       .pub-list .venue + a, .pub-list a + a { margin-left: 7px; }
       .resources { padding: 0; list-style: none; }
       .resources li + li { margin-top: 12px; }
+      nav .cv { font-weight: 600; }
       @media (max-width: 640px) {
+        .profile-header {
+          grid-template-columns: minmax(0, 1fr) 100px;
+          gap: 20px;
+        }
+
+        .profile-portrait {
+          width: 100px;
+          height: 100px;
+        }
+
         .project-feature {
           grid-template-columns: minmax(0, 1fr);
           gap: 16px;
@@ -241,6 +286,11 @@
       @media (max-width: 640px) {
         body { font-size: 16px; line-height: 1.55; }
         .subtitle { font-size: 16px; line-height: 1.45; }
+        .profile-header { gap: 12px; align-items: start; }
+        .profile-header > div { display: contents; }
+        .profile-portrait { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+        .profile-header h1, .profile-header .subtitle { grid-column: 1; margin: 0; }
+        .profile-header .contact { grid-column: 1 / -1; margin: 4px 0 0; }
         nav { margin-top: 14px; gap: 8px 16px; }
         section { padding: 24px 0; }
         .project-image, .work-table { max-width: 380px; width: 100%; margin-inline: auto; }
@@ -253,8 +303,14 @@
   <body>
     <main>
       <header>
-        <h1>Music and Audio AI</h1>
-        <p class="subtitle">Research, listening examples and interactive systems</p>
+        <div class="profile-header">
+          <div>
+            <h1>Xinlu Liu</h1>
+            <p class="subtitle">Researcher and engineer in music and audio AI</p>
+            <p class="contact"><a href="mailto:fayelliu@163.com">Email</a> &middot; <a href="https://scholar.google.com/citations?user=VdGyoCsAAAAJ&amp;hl=zh-CN">Google Scholar</a> &middot; <a href="https://github.com/meteroad">GitHub</a></p>
+          </div>
+          <img class="profile-portrait" src="assets/xinlu-liu-portrait.webp" width="176" height="176" alt="Portrait of Xinlu Liu" decoding="async" fetchpriority="high">
+        </div>
         <nav aria-label="Primary navigation">
           <a href="#projects">Research</a>
           <a href="#systems">Music Systems</a>
@@ -262,6 +318,7 @@
           <a href="#resources">Resources</a>
           <a href="#service">Service</a>
           <a href="#patents">Patents</a>
+          <a class="cv" href="assets/Xinlu_Liu_CV.pdf">CV (PDF)</a>
         </nav>
       </header>
 
@@ -269,14 +326,14 @@
         <h2>About</h2>
         <p>I study how musicians shape recorded sound. I developed <a href="#relfx">RelFx</a> to capture how audio effects change a recording. I then used it to <a href="#registration">transfer those effects</a> to another track while keeping the settings editable.</p>
         <p>I’m interested in how models can learn multitrack mixing from professional recordings. When a kick drum and a bass guitar compete for the same frequencies, how should the model adjust each track to keep both audible?</p>
-        <p>Other projects explore <a href="#automix">automatic song transitions</a>, <a href="#intelligentfx">adaptive audio effects</a> and <a href="#sounddrive">interactive music for vehicles</a>.</p>
+        <p>I previously worked at Tencent Music Entertainment, where I led projects on <a href="#automix">automatic song transitions</a>, <a href="#intelligentfx">adaptive audio effects</a> and <a href="#sounddrive">interactive music for vehicles</a>. I hold a master’s degree in Computer Science and Technology from Fudan University.</p>
       </section>
 
       <section id="updates">
         <h2>Recent Updates</h2>
         <ul>
-          <li>Our <a href="https://arxiv.org/abs/2612.07092">preprint on effect transfer</a> is available with <a href="/posthoc-fx-registration/#audio">listening examples</a> and the <a href="https://github.com/meteroad/fxrepbench">CounterFX-200 benchmark</a>.</li>
-          <li>We released the <a href="https://github.com/TMEGalaxyAudioEffect/relfx">code</a> and a <a href="https://huggingface.co/TMEGalaxyAudioEffect/relfx-ismir2026">model trained on MoisesDB</a> for <a href="https://ismir2026program.ismir.net/poster_318.html">RelFx at ISMIR 2026</a>.</li>
+          <li>Our <a href="https://arxiv.org/abs/2612.07092">preprint on effect transfer</a> is available with <a href="https://meteroad.github.io/posthoc-fx-registration/#audio">listening examples</a> and the <a href="https://github.com/meteroad/fxrepbench">CounterFX-200 benchmark</a>.</li>
+          <li>I presented <a href="https://ismir2026program.ismir.net/poster_318.html">RelFx at ISMIR 2026</a>. We released the <a href="https://github.com/TMEGalaxyAudioEffect/relfx">code</a> and a <a href="https://huggingface.co/TMEGalaxyAudioEffect/relfx-ismir2026">model trained on MoisesDB</a>.</li>
         </ul>
       </section>
 
@@ -288,7 +345,7 @@
           </a>
           <div>
             <h3><a href="https://relative-fx.github.io">RelFx</a></h3>
-            <p class="project-meta">ISMIR 2026</p>
+            <p class="project-meta">First author &middot; ISMIR 2026</p>
             <p>I trained a contrastive encoder to identify how processing changes a sound, even when both recordings already contain effects. On MUSDB18, RelFx reduced spectral error by 13.3% relative to Fx-Encoder++, and by 9.5% when both models were trained on MoisesDB alone.</p>
             <p class="links">
               <a href="https://relative-fx.github.io/">Audio examples</a>
@@ -308,11 +365,11 @@
             </tbody>
           </table>
           <div>
-            <h3><a href="/posthoc-fx-registration/">Post-hoc FX Registration</a></h3>
-            <p class="project-meta">Submitted to ICASSP 2027</p>
+            <h3><a href="https://meteroad.github.io/posthoc-fx-registration/">Post-hoc FX Registration</a></h3>
+            <p class="project-meta">First author &middot; Submitted to ICASSP 2027</p>
             <p>I trained a lightweight model to propose effect chains, then used a frozen encoder to rank the rendered audio against a reference. With RelFx, 16 learned candidates matched 512 random candidates when the chain structure was known.</p>
             <p class="links">
-              <a href="/posthoc-fx-registration/#audio">Audio examples</a>
+              <a href="https://meteroad.github.io/posthoc-fx-registration/#audio">Audio examples</a>
               <a href="https://arxiv.org/abs/2612.07092">Preprint</a>
               <a href="https://github.com/meteroad/fxrepbench">Benchmark</a>
             </p>
@@ -320,7 +377,7 @@
         </article>
         <article class="project" id="lc-beating">
           <h3><a href="https://arxiv.org/abs/2612.07074">LC-Beating</a></h3>
-          <p class="project-meta">ICME 2023 &middot; Oral presentation</p>
+          <p class="project-meta">First author &middot; ICME 2023 &middot; Oral presentation</p>
           <p>I designed streaming models that track beats and downbeats by caching past features and limiting how far each layer looks ahead. On GTZAN, LC-TCN with SPF reached F1 scores of 84.33% for beats and 57.23% for downbeats at 0.47 seconds of algorithmic latency.</p>
           <p class="links"><a href="https://doi.org/10.1109/ICME55011.2023.00192">Paper</a><a href="https://arxiv.org/abs/2612.07074">arXiv</a><a href="https://github.com/meteroad/LC-beating">Code</a></p>
         </article>
@@ -334,8 +391,8 @@
           </a>
           <div>
             <h3><a href="projects/song-transitions/index.html">AutoMix</a></h3>
-            <p class="project-meta">Project lead &middot; Music playback</p>
-            <p>I designed the transition planner and led playback integration across two app releases. In an internal listening test of 48 song pairs in fixed order, the share of transitions rated structurally sound rose from 71% to 96%.</p>
+            <p class="project-meta">Project lead &middot; QQ Music</p>
+            <p>I designed the transition planner and led playback integration across two QQ Music releases. In an internal listening test of 48 song pairs in fixed order, the share of transitions rated structurally sound rose from 71% to 96%.</p>
             <p class="links"><a href="projects/song-transitions/index.html">Project details</a><a href="projects/song-transitions/index.html#listen">Listen</a><a href="projects/song-transitions/index.html#evaluation">Evaluation</a></p>
           </div>
         </article>
@@ -345,7 +402,7 @@
           </a>
           <div>
             <h3><a href="projects/intelligentfx/index.html">IntelligentFX</a></h3>
-            <p class="project-meta">Algorithm lead &middot; Adaptive audio effects</p>
+            <p class="project-meta">Algorithm lead &middot; QQ Music 14.0</p>
             <p>I designed the listening annotations and prompts for MuseLM. The Galaxy Sound expert system turns its analysis into different effect settings for verses and choruses. The playback parameters also guide the descriptions listeners see.</p>
             <p class="links"><a href="projects/intelligentfx/index.html">Project details</a></p>
           </div>
@@ -379,29 +436,34 @@
         <ul class="pub-list">
           <li id="post-hoc-fx-registration">
             <strong>Post-hoc FX Registration and Rendered Verification for Audio Effect Transfer</strong><br>
+            <span class="authors"><strong>Xinlu Liu</strong>, Huibin Lin, Zhenhai Yan.</span><br>
             <span class="venue">Submitted to ICASSP 2027.</span>
             <a href="https://arxiv.org/abs/2612.07092">arXiv</a>
-            <a href="/posthoc-fx-registration/">Project</a>
+            <a href="https://meteroad.github.io/posthoc-fx-registration/">Project</a>
             <a href="https://github.com/meteroad/fxrepbench">Benchmark</a>
           </li>
           <li>
             <strong>Beyond Dry References: Learning Relative Audio Effects Representations via Contrastive Distance Learning</strong><br>
+            <span class="authors"><strong>Xinlu Liu</strong>, Huibin Lin, Weixing Wei, Zhenhai Yan.</span><br>
             <span class="venue">ISMIR 2026.</span>
             <a href="https://arxiv.org/abs/2608.10573">Paper</a>
             <a href="https://relative-fx.github.io">Project</a>
           </li>
           <li>
             <strong>Improving Drum Source Separation with Temporal-Frequency Statistical Descriptors</strong><br>
+            <span class="authors">Si Li, Jiaxing Liu, Peilin Li, Dichucheng Li, <strong>Xinlu Liu</strong>, Yongwei Gao, Wei Li.</span><br>
             <span class="venue">ICME 2024.</span>
             <a href="https://doi.org/10.1109/ICME57554.2024.10688211">DOI</a>
           </li>
           <li>
             <strong>Stripe-Transformer: Deep Stripe Feature Learning for Music Source Separation</strong><br>
+            <span class="authors">Jiale Qian, <strong>Xinlu Liu</strong>, Yi Yu, Wei Li.</span><br>
             <span class="venue">EURASIP Journal on Audio, Speech, and Music Processing, 2023.</span>
             <a href="https://doi.org/10.1186/s13636-022-00268-1">DOI</a>
           </li>
           <li>
             <strong>LC-Beating: An Online System for Beat and Downbeat Tracking using Latency-Controlled Mechanism</strong><br>
+            <span class="authors"><strong>Xinlu Liu</strong>, Jiale Qian, Qiqi He, Yi Yu, Wei Li.</span><br>
             <span class="venue">ICME 2023 &middot; Oral presentation.</span>
             <a href="https://doi.org/10.1109/ICME55011.2023.00192">DOI</a>
             <a href="https://arxiv.org/abs/2612.07074">arXiv</a>
@@ -409,11 +471,13 @@
           </li>
           <li>
             <strong>XBeat: A Hybrid CNN-Transformer Model for Beat and Downbeat Tracking</strong><br>
+            <span class="authors">YiFei Wu, <strong>Xinlu Liu</strong>, Xu Gan, Wei Li.</span><br>
             <span class="venue">CSMT 2023, Springer LNEE 1268.</span>
             <a href="https://link.springer.com/chapter/10.1007/978-981-97-7962-8_5">Paper</a>
           </li>
           <li>
             <strong>DiffTimb: Diffusion Models for Many-to-Many Timbre Transfer</strong><br>
+            <span class="authors">Xu Gan, Yifei Wu, <strong>Xinlu Liu</strong>, Ruilei Duan, Wei Li.</span><br>
             <span class="venue">CSMT 2023, Springer LNEE 1268.</span>
             <a href="https://link.springer.com/chapter/10.1007/978-981-97-7962-8_10">Paper</a>
           </li>
@@ -424,7 +488,7 @@
         <h2>Open Research Resources</h2>
         <ul class="resources">
           <li><strong><a href="https://github.com/meteroad/fxrepbench">FXRepBench</a></strong> provides evaluation protocols, reconstruction scripts and reference results for comparing audio effect representations on CounterFX-200.</li>
-          <li><strong><a href="/intelligent-audio-production-resources/">Intelligent Audio Production Resources</a></strong> is a bilingual index I built for research on audio effects, mixing and mastering. It links papers, datasets and models with notes on licensing and reproducibility. <a href="https://github.com/meteroad/intelligent-audio-production-resources">GitHub</a></li>
+          <li><strong><a href="https://meteroad.github.io/intelligent-audio-production-resources/">Intelligent Audio Production Resources</a></strong> is a bilingual index I built for research on audio effects, mixing and mastering. It links papers, datasets and models with notes on licensing and reproducibility. <a href="https://github.com/meteroad/intelligent-audio-production-resources">GitHub</a></li>
         </ul>
       </section>
 
@@ -438,9 +502,11 @@
 
       <section id="patents" aria-labelledby="patents-heading">
         <h2 id="patents-heading">Selected Patents</h2>
+        <p class="patent-intro">I am the first-named inventor on the following patents and published applications.</p>
         <ul class="patent-list">
           <li>
             <h3>Automatic Song Transitions</h3>
+            <p class="authors"><strong>Xinlu Liu</strong>, Heng Cui, Tao Gong, Zhenhai Yan, Shuo Cao.</p>
             <p class="patent-meta">
               <a href="https://eureka.patsnap.com/patent/CN122224123A">CN122224123A</a>
               <span>Published application &middot; <time datetime="2026-06-16">2026</time></span>
@@ -449,6 +515,7 @@
           </li>
           <li>
             <h3>Model Generation and Audio Effects Description Generation</h3>
+            <p class="authors"><strong>Xinlu Liu</strong>, Yuchen Wang, Zhenhai Yan, Yu Hong, Shuo Cao.</p>
             <p class="patent-meta">
               <a href="https://patents.google.com/patent/CN119274588B/en">CN119274588B</a>
               <span>Granted &middot; <time datetime="2026-04-07">2026</time></span>
@@ -457,6 +524,7 @@
           </li>
           <li>
             <h3>Driving-Adaptive In-Car Music Tuning</h3>
+            <p class="authors"><strong>Xinlu Liu</strong>, Zhenhai Yan, Yucheng Luo.</p>
             <p class="patent-meta">
               <a href="https://eureka.patsnap.com/patent/CN119536683A">CN119536683A</a>
               <span>Published application &middot; <time datetime="2025-02-28">2025</time></span>
@@ -465,6 +533,7 @@
           </li>
           <li>
             <h3>Natural-Language Audio Effects Tuning</h3>
+            <p class="authors"><strong>Xinlu Liu</strong>, Yuchen Wang, Zhenhai Yan, Yucheng Luo.</p>
             <p class="patent-meta">
               <a href="https://patents.google.com/patent/CN119649779B/en">CN119649779B</a>
               <span>Granted &middot; <time datetime="2026-04-07">2026</time></span>
@@ -473,12 +542,22 @@
           </li>
           <li>
             <h3>Sleep-Adaptive Music Generation</h3>
+            <p class="authors"><strong>Xinlu Liu</strong>, Yuchen Wang, Zhenhai Yan, Shuo Cao.</p>
             <p class="patent-meta">
               <a href="https://patents.google.com/patent/CN119185728B/en">CN119185728B</a>
               <span>Granted &middot; <time datetime="2025-10-28">2025</time></span>
             </p>
           </li>
         </ul>
+      </section>
+
+      <section id="links">
+        <h2>Links</h2>
+        <p class="links">
+          <a href="mailto:fayelliu@163.com">Email</a>
+          <a href="https://scholar.google.com/citations?user=VdGyoCsAAAAJ&amp;hl=zh-CN">Google Scholar</a>
+          <a href="https://github.com/meteroad">GitHub</a>
+        </p>
       </section>
     </main>
   </body>
